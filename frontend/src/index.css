@@ -1,0 +1,494 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bloom-50: #faf1fa;
+  --color-bloom-100: #f4e0f4;
+  --color-bloom-200: #e9c1e9;
+  --color-bloom-300: #dda0dd;
+  --color-bloom-400: #d174d2;
+  --color-bloom-500: #c14fc2;
+  --color-bloom-600: #a83aa9;
+  --color-bloom-700: #8a2e8b;
+  --color-bloom-800: #6c236d;
+  --color-bloom-900: #4d184e;
+
+  --color-ember-50: #fdf3f1;
+  --color-ember-100: #fce1dc;
+  --color-ember-200: #f8c2b8;
+  --color-ember-300: #f39c8d;
+  --color-ember-400: #eb7563;
+  --color-ember-500: #e0563f;
+  --color-ember-600: #c93f28;
+  --color-ember-700: #a72f1d;
+
+  --color-ocean-50: #f2f5fa;
+  --color-ocean-100: #e3eaf4;
+  --color-ocean-200: #c7d5e8;
+  --color-ocean-300: #9fb5d5;
+  --color-ocean-400: #6f8fbc;
+  --color-ocean-500: #3f567f;
+  --color-ocean-600: #35496b;
+  --color-ocean-700: #2c3c58;
+  --color-ocean-800: #242f45;
+
+  --color-plum-50: #f6f2f8;
+  --color-plum-100: #ece4ef;
+  --color-plum-200: #d8c8df;
+  --color-plum-300: #bca3c8;
+  --color-plum-400: #9a7aac;
+  --color-plum-500: #7a5a8c;
+  --color-plum-600: #5f4370;
+  --color-plum-700: #4a3357;
+  --color-plum-800: #412653;
+  --color-plum-900: #2e1a3c;
+
+  --color-ink-50: #f7f3fa;
+  --color-ink-100: #ede7f3;
+  --color-ink-200: #d8cfe4;
+  --color-ink-300: #b8adca;
+  --color-ink-400: #9488a6;
+  --color-ink-500: #6e6280;
+  --color-ink-600: #4d4062;
+  --color-ink-700: #3a2f4d;
+  --color-ink-800: #2a2238;
+  --color-ink-850: #221b30;
+  --color-ink-900: #1b1626;
+  --color-ink-950: #14101c;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- PrimeReact overrides — HandOver palette ---------- */
+
+/* DataTable shell */
+.handover-datatable.p-datatable,
+.handover-datatable .p-datatable-wrapper,
+.handover-datatable .p-datatable-table {
+  background: transparent;
+}
+
+/* Header */
+.handover-datatable .p-datatable-thead > tr > th {
+  background: var(--color-ink-900);
+  color: var(--color-ink-300);
+  border-color: rgba(255, 255, 255, 0.06);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.875rem 1rem;
+}
+
+/* Body rows */
+.handover-datatable .p-datatable-tbody > tr {
+  background: var(--color-ink-900);
+  color: var(--color-ink-100);
+  transition: background-color 0.15s ease;
+}
+
+.handover-datatable .p-datatable-tbody > tr > td {
+  border-color: rgba(255, 255, 255, 0.06);
+  padding: 0.875rem 1rem;
+  font-size: 0.875rem;
+}
+
+.handover-datatable .p-datatable-tbody > tr:hover {
+  background: var(--color-ink-800);
+}
+
+.handover-datatable .p-datatable-tbody > tr.p-highlight {
+  background: rgba(193, 79, 194, 0.12);
+  color: var(--color-ink-100);
+}
+
+/* Sort icons */
+.handover-datatable .p-sortable-column .p-sortable-column-icon {
+  color: var(--color-ink-500);
+}
+
+.handover-datatable .p-sortable-column:hover .p-sortable-column-icon,
+.handover-datatable .p-sortable-column.p-highlight .p-sortable-column-icon {
+  color: var(--color-bloom-400);
+}
+
+.handover-datatable .p-sortable-column:focus {
+  box-shadow: none;
+}
+
+/* Paginator */
+.handover-datatable .p-paginator {
+  background: var(--color-ink-900);
+  border-color: rgba(255, 255, 255, 0.06);
+  color: var(--color-ink-300);
+  padding: 0.75rem 1rem;
+}
+
+.handover-datatable .p-paginator .p-paginator-page,
+.handover-datatable .p-paginator .p-paginator-prev,
+.handover-datatable .p-paginator .p-paginator-next,
+.handover-datatable .p-paginator .p-paginator-first,
+.handover-datatable .p-paginator .p-paginator-last {
+  color: var(--color-ink-300);
+  border-radius: 0.625rem;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.handover-datatable .p-paginator .p-paginator-page:hover,
+.handover-datatable .p-paginator .p-paginator-prev:hover,
+.handover-datatable .p-paginator .p-paginator-next:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-ink-100);
+}
+
+.handover-datatable .p-paginator .p-paginator-page.p-highlight {
+  background: var(--color-bloom-500);
+  color: #ffffff;
+  border-color: var(--color-bloom-500);
+}
+
+/* Empty + loading */
+.handover-datatable .p-datatable-emptymessage > td {
+  color: var(--color-ink-400);
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.handover-datatable .p-datatable-loading-overlay {
+  background: rgba(20, 16, 28, 0.6);
+}
+
+.handover-datatable .p-datatable-loading-icon {
+  color: var(--color-bloom-400);
+}
+
+/* Rows-per-page dropdown */
+.handover-datatable .p-paginator .p-dropdown,
+.p-dropdown {
+  background: var(--color-ink-850);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--color-ink-100);
+  border-radius: 0.625rem;
+}
+
+.handover-datatable .p-paginator .p-dropdown .p-dropdown-label,
+.p-dropdown .p-dropdown-label {
+  color: var(--color-ink-100);
+  padding: 0.5rem 0.75rem;
+}
+
+.p-dropdown-panel {
+  background: var(--color-ink-850);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.75rem;
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+  color: var(--color-ink-200);
+  padding: 0.5rem 0.75rem;
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-ink-100);
+}
+
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item.p-highlight {
+  background: var(--color-bloom-500);
+  color: #ffffff;
+}
+
+/* Dialog */
+.handover-dialog.p-dialog {
+  background: var(--color-ink-900);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+}
+
+.handover-dialog .p-dialog-header {
+  background: var(--color-ink-900);
+  color: var(--color-ink-100);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1.25rem 1.5rem;
+}
+
+.handover-dialog .p-dialog-title {
+  color: var(--color-ink-100);
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.handover-dialog .p-dialog-header-icons .p-dialog-header-icon {
+  color: var(--color-ink-400);
+  border-radius: 0.625rem;
+  width: 2rem;
+  height: 2rem;
+  transition: all 0.15s ease;
+}
+
+.handover-dialog .p-dialog-header-icons .p-dialog-header-icon:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-ink-100);
+}
+
+.handover-dialog .p-dialog-content {
+  background: var(--color-ink-900);
+  color: var(--color-ink-100);
+  padding: 1.5rem;
+}
+
+/* Dialog backdrop */
+.p-dialog-mask {
+  background: rgba(10, 6, 15, 0.7) !important;
+  backdrop-filter: blur(4px);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #ede7f3;
+  background-color: #14101c;
+  color-scheme: dark;
+}
+
+::selection {
+  background-color: rgba(209, 116, 210, 0.35);
+  color: #f7f3fa;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #14101c;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2238;
+  border-radius: 6px;
+  border: 2px solid #14101c;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3a2f4d;
+}
+
+@keyframes shimmerEffect {
+  0% { background-position: -300% 0; }
+  100% { background-position: 300% 0; }
+}
+
+.shimmer-skeleton {
+  background: #2a2238;
+  background: linear-gradient(90deg, #221b30 0%, #2a2238 30%, #221b30 60%);
+  background-size: 300% 100%;
+  animation: shimmerEffect 1.2s infinite ease-in-out;
+  border-radius: 6px;
+}
+
+.custom-toast .p-toast-message {
+  border-radius: 16px !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5) !important;
+  backdrop-filter: blur(10px) !important;
+  background: rgba(27, 22, 38, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  padding: 1.2rem 1.5rem !important;
+  transition: all 0.3s ease;
+}
+
+.custom-toast .p-toast-message .p-toast-message-content { color: #fca5a5 !important; }
+.custom-toast .p-toast-message .p-toast-summary { font-weight: 600 !important; font-size: 1rem !important; }
+.custom-toast .p-toast-message .p-toast-detail { font-weight: 400 !important; font-size: 0.95rem !important; opacity: 0.9; }
+.custom-toast .p-toast-message .p-toast-icon-close { border-radius: 50% !important; width: 2rem !important; height: 2rem !important; transition: background 0.2s; color: #b8adca !important; }
+.custom-toast .p-toast-message .p-toast-icon-close:hover { background: rgba(255, 255, 255, 0.06) !important; }
+
+
+/* ============================================
+   TieredMenu popup — dark theme styling
+   ============================================ */
+.handover-tiered-menu.p-tieredmenu {
+  background: #1a1a22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 6px;
+  min-width: 220px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(8px);
+  animation: menuFadeIn 0.12s ease-out;
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Root list + submenu list reset */
+.handover-tiered-menu .p-tieredmenu-root-list,
+.handover-tiered-menu .p-tieredmenu-submenu {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: transparent;
+  border: none;
+}
+
+/* Each menu item */
+.handover-tiered-menu .p-menuitem {
+  margin: 0;
+}
+
+.handover-tiered-menu .p-menuitem-content {
+  border-radius: 9px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* The clickable link inside */
+.handover-tiered-menu .p-menuitem-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #cbc6d6;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* Icon */
+.handover-tiered-menu .p-menuitem-icon {
+  font-size: 14px;
+  color: #8a8299;
+  transition: color 0.15s ease;
+}
+
+/* Label text */
+.handover-tiered-menu .p-menuitem-text {
+  flex: 1;
+  color: inherit;
+}
+
+/* Submenu arrow on the right */
+.handover-tiered-menu .p-submenu-icon {
+  margin-left: auto;
+  font-size: 11px;
+  color: #6f6880;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+/* Hover state */
+.handover-tiered-menu .p-menuitem-link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f1fa;
+}
+
+.handover-tiered-menu .p-menuitem-link:hover .p-menuitem-icon {
+  color: #b98cff; /* bloom accent */
+}
+
+.handover-tiered-menu .p-menuitem-link:hover .p-submenu-icon {
+  color: #b98cff;
+  transform: translateX(2px);
+}
+
+/* Focus ring (keyboard nav) */
+.handover-tiered-menu .p-menuitem-link:focus-visible {
+  outline: none;
+  background: rgba(185, 140, 255, 0.12);
+  box-shadow: 0 0 0 2px rgba(185, 140, 255, 0.35);
+}
+
+/* Disabled item */
+.handover-tiered-menu .p-menuitem.p-disabled .p-menuitem-link {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Separator (optional) */
+.handover-tiered-menu .p-menu-separator {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 4px 6px;
+}
+
+/* ---------- Submenu (Quick Edit →) ---------- */
+.handover-tiered-menu .p-tieredmenu-submenu {
+  background: #1a1a22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 6px;
+  min-width: 200px;
+  margin-left: 4px;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.45),
+    0 2px 6px rgba(0, 0, 0, 0.3);
+  animation: menuFadeIn 0.12s ease-out;
+}
+
+/* Highlight item when its submenu is open */
+.handover-tiered-menu .p-menuitem-active > .p-menuitem-content > .p-menuitem-link {
+  background: rgba(185, 140, 255, 0.12);
+  color: #f4f1fa;
+}
+
+.handover-tiered-menu .p-menuitem-active > .p-menuitem-content > .p-menuitem-link .p-menuitem-icon,
+.handover-tiered-menu .p-menuitem-active > .p-menuitem-content > .p-menuitem-link .p-submenu-icon {
+  color: #b98cff;
+}
+
+/* ---------- Mobile: full-width menu ---------- */
+@media (max-width: 640px) {
+  .handover-tiered-menu.p-tieredmenu {
+    min-width: 200px;
+  }
+  .handover-tiered-menu .p-menuitem-link {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   Field-level error highlight (focus-on-error)
+   ============================================ */
+.handover-dialog [data-field-error="true"] {
+  border-color: rgb(239 68 68 / 0.75) !important;
+  box-shadow:
+    0 0 0 4px rgb(239 68 68 / 0.15),
+    0 0 0 1px rgb(239 68 68 / 0.6) inset !important;
+  outline: none !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  animation: fieldShake 0.35s ease-out;
+}
+
+/* small attention shake when it first appears */
+@keyframes fieldShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+
+/* Placeholder + label tone down a bit to keep focus on error */
+.handover-dialog [data-field-error="true"]::placeholder {
+  color: rgb(248 113 113 / 0.55);
+}
